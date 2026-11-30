@@ -32,3 +32,23 @@ line in your country.
 - "Lunora can help you get pregnant." (implies fertility function)
 - "Trusted by doctors." (false authority)
 - "Clinically proven." (no such evidence exists for this app)
+---
+
+## Cycle predictions
+
+Lunora estimates cycle dates and phase windows based on the data you enter.
+These estimates are provided for **informational and self-tracking purposes
+only**. They are:
+
+- **Not** a method of contraception.
+- **Not** a diagnostic tool for any medical condition.
+- **Not** medical advice, and **not** a substitute for consultation with a
+  qualified healthcare professional.
+
+Prediction accuracy varies based on cycle regularity, data completeness, and
+individual physiology. Do not rely on Lunora to prevent pregnancy or to
+diagnose, treat, or manage any condition. If you have concerns about your
+menstrual health, consult a licensed clinician.
+
+Lunora does not transmit cycle data to any server. All prediction is
+performed locally on your device.

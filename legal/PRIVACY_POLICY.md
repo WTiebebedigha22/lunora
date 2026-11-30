@@ -1,6 +1,6 @@
 # Lunora Privacy Policy
 
-**Last updated: [FILL IN DATE]**
+**Last updated: 2026-11-30**
 
 ## What Lunora is
 Lunora is a wellness tracking app for people living with PCOS. It is a
@@ -49,4 +49,4 @@ If this policy changes, the app version will bump and the new policy
 will be shown on first launch after the update.
 
 ## Contact
-[FILL IN: your email address for privacy questions]
+wtiebebedigha@gmail.com

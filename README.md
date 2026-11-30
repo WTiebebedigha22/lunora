@@ -1,5 +1,7 @@
 # Lunora
 
+> **License:** Proprietary, all rights reserved. See [LICENSE](LICENSE).
+
 A PCOS-first wellness tracker. Not a period tracker with extra screens.
 
 ## What it is
@@ -20,7 +22,7 @@ A PCOS-first wellness tracker. Not a period tracker with extra screens.
 
 ## Status
 
-**v0.3.0 — Phase 1 + 2 complete.** Not yet published.
+**v0.1.0 — Phase 1 + 2 complete.** Not yet published.
 See [`docs/PUBLISH_PLAN.md`](docs/PUBLISH_PLAN.md) for the path to 1.0.
 
 ## Privacy
