@@ -14,6 +14,7 @@ class LunoraStore {
   static String? get recoveryError => _loadError;
 
   static Future<void> init({String? path}) async {
+    _loadError = null;
     try {
       if (path == null) {
         await Hive.initFlutter();
