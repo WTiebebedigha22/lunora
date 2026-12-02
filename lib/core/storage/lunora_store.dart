@@ -12,8 +12,12 @@ class LunoraStore {
   static bool get requiresRecovery => _loadError != null;
   static String? get recoveryError => _loadError;
 
-  static Future<void> init() async {
-    await Hive.initFlutter();
+  static Future<void> init({String? path}) async {
+    if (path == null) {
+      await Hive.initFlutter();
+    } else {
+      Hive.init(path);
+    }
     _box = await Hive.openBox(_boxName);
   }
 
