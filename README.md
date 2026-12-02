@@ -1,130 +1,126 @@
 # Lunora
 
-> **License:** Proprietary, all rights reserved. See [LICENSE](LICENSE).
+> **License:** Proprietary — all rights reserved. See [LICENSE](LICENSE).
 
-A PCOS-first wellness tracker. Not a period tracker with extra screens.
+A PCOS-first wellness and cycle tracker for people whose symptoms and cycles do not always follow predictable patterns. Lunora helps users record what is happening, understand patterns in their history, and view estimates based on their own logged cycle data.
 
-## What it is
+## What Lunora does
 
-- Log symptoms across hormonal, metabolic, mental, and cycle categories
-- Track medications and supplements
-- Record cycles as ranges — irregularity is expected, not an error
-- See cycle-length trends over time
-- Export a doctor-ready PDF summary
-- Read clinician-sourced education cards offline
+- **Track symptoms and wellbeing:** Log symptoms across hormonal, metabolic, mental, and cycle-related categories, alongside mood and daily notes.
+- **Track periods and cycles:** Record period start and end dates, including irregular or variable cycles.
+- **Estimate upcoming periods:** Use logged period start dates to estimate the next period start and show a possible date window. Estimates include context about available cycle history and variability.
+- **Explore personal patterns:** Surface recurring symptom and mood patterns from comparable points in previous logged cycles when enough history is available.
+- **Understand cycle history:** Review average, shortest, and longest recorded cycle intervals and see trends over time.
+- **Track medications and supplements:** Keep records and use optional check-in reminders.
+- **Prepare for appointments:** Export a PDF summary of recorded cycle and wellbeing information.
+- **Learn at your own pace:** Read educational content within the app.
 
-## What it is not
+## What Lunora does not do
 
-- Not a medical device
-- Not a diagnostic tool
-- Not a fertility predictor
-- Not a weight-loss app
+- It is **not** a medical device and does not diagnose, prevent, or treat PCOS or any other condition.
+- It does **not** predict ovulation or fertile windows.
+- It does **not** guarantee that a period will start on an estimated date. Estimates are informational and may be less useful when cycle history is limited or highly variable.
+- It does **not** replace professional medical advice or a clinician's assessment.
+- It is not a weight-loss app.
 
-## Status
+## Privacy-first design
 
-**v0.1.0 — Phase 1 + 2 complete.** Not yet published.
-See [`docs/PUBLISH_PLAN.md`](docs/PUBLISH_PLAN.md) for the path to 1.0.
+Lunora is designed for local, on-device use:
 
-## Privacy
+- No account is required.
+- App records are stored locally on the device.
+- Core tracking does not rely on a cloud account or remote backend.
+- PDF exports are initiated by the user, who chooses where to save or share the file.
 
-All data is local-only. No accounts, no cloud, no analytics, no ads.
-See [`legal/PRIVACY_POLICY.md`](legal/PRIVACY_POLICY.md).
+Uninstalling the app or losing access to the device may result in loss of locally stored records. PDF reports are summaries, not complete restorable backups of all app data.
 
-## Tech stack
+See [the Privacy Policy](legal/PRIVACY_POLICY.md).
 
-- **Flutter** (Dart 3.5+) — single codebase, Android + iOS
-- **Hive** — local key-value storage, no backend
+## Technology
+
+- **Flutter / Dart** — Android and iOS application
+- **Hive** — local on-device storage
 - **fl_chart** — cycle and symptom visualizations
-- **pdf** + **printing** — doctor-ready PDF export
-- **flutter_localizations** — EN / ES / FR / AR
+- **pdf** and **printing** — PDF report generation and sharing
+- **flutter_local_notifications** — optional local reminders
+- **flutter_localizations** — localization infrastructure
 
 ## Project structure
 
 ```
 lib/
 ├── core/
-│   ├── storage/        # Hive adapters, LunoraStore
-│   └── theme/          # Tokens, schemes, shared widgets
+│   ├── storage/        # Hive adapters and LunoraStore
+│   └── theme/          # Design tokens, themes, shared widgets
 ├── features/
 │   ├── onboarding/     # First-run flow
 │   ├── history/        # Cycle and symptom trends
-│   ├── symptoms/       # Log sheet
-│   ├── cycle/          # Cycle stats
-│   └── settings/       # Preferences, reports, data
+│   ├── symptoms/       # Symptom logging
+│   ├── cycle/          # Cycle history, estimates, and statistics
+│   └── settings/       # Preferences, reports, and data settings
 ├── shared/
 │   └── models/         # LunoraState, DayLog, Cycle, SymptomCatalog
-├── l10n/               # ARB files + generated localizations
+├── l10n/               # ARB files and generated localizations
 └── main.dart
 ```
 
-## Running locally
+## Run locally
 
-### Prerequisites
+### Requirements
 
-- Flutter 3.32+ (`flutter --version`)
-- Dart 3.5+
+- Flutter 3.32 or later
+- Dart 3.5 or later
 
 ### Setup
 
 ```bash
-git clone <repo-url> lunora
+git clone https://github.com/WTiebebedigha22/lunora.git
 cd lunora
 flutter pub get
-flutter gen-l10n        # required — generates lib/l10n/app_localizations.dart
+flutter gen-l10n
 flutter run
 ```
 
 ### Localization
 
-If you change anything under `lib/l10n/*.arb`, regenerate before running:
+When editing files under `lib/l10n/*.arb`, regenerate the localization output:
 
 ```bash
 flutter gen-l10n
 ```
 
-The generated class is `LunoraLocalizations` (configured in `l10n.yaml`). Never edit files under `lib/l10n/app_localizations*.dart` by hand — they are overwritten.
+The generated localization class is `LunoraLocalizations`, configured through `l10n.yaml`. Do not edit generated localization files manually.
 
-### Common issues
+### Quality checks
 
-| Symptom | Fix |
-|---|---|
-| `Type 'LunoraLocalizations' not found` | Run `flutter gen-l10n`, then `flutter clean && flutter pub get` |
-| `AppLocalizations` undefined | Old import — use `import 'package:lunora/l10n/app_localizations.dart';` |
-| Gradle build fails after config change | `flutter clean && flutter pub get` |
-
-## Testing
+Run these before submitting changes or preparing a build:
 
 ```bash
-flutter test                      # unit + widget tests
-flutter analyze                   # static analysis
+flutter analyze
+flutter test
 ```
 
-## Building
+## Build
 
 ```bash
 # Debug APK
 flutter build apk --debug
 
-# Release APK (requires signing config)
+# Release APK (requires Android signing configuration)
 flutter build apk --release
 
-# iOS (macOS only)
+# iOS release (requires macOS and Xcode)
 flutter build ios --release
 ```
 
-## Contributing
+## Project status
 
-This is a personal project in active development. Issues and PRs are welcome — please open an issue first to discuss scope.
+Lunora is an actively developed prototype and has not yet been published to the app stores. Product, privacy, accessibility, and release-readiness checks remain part of the pre-release work.
 
-1. Fork and branch from `main`
-2. Run `flutter analyze && flutter test` before pushing
-3. Keep PRs focused — one feature or fix per PR
+## Medical and estimate disclaimer
+
+Lunora is a personal tracking and wellness tool, not a medical device. Cycle estimates and personal pattern summaries are generated from information the user has logged; they are not guarantees, diagnoses, or medical predictions. Individual cycles can vary, and estimates may be inaccurate, especially when there is limited history or irregularity. Lunora does not estimate ovulation or fertile windows. Consult a qualified healthcare professional for medical concerns or decisions.
 
 ## License
 
-Not yet chosen. Treat as all-rights-reserved until a `LICENSE` file is added.
-
-## Medical disclaimer
-
-Lunora is a tracking tool, not a medical device. It does not diagnose, treat, or predict any condition. Cycle ranges shown are descriptive statistics of user-logged data. Lunora does not predict ovulation, fertile windows, or future period dates. Always consult a qualified clinician for medical advice.
-```
+This repository and its contents are proprietary and all rights are reserved. Viewing the source does not grant permission to copy, modify, distribute, sublicense, or commercially exploit the software. Any transfer or licence must be agreed in writing with the rights holder. See [LICENSE](LICENSE).
