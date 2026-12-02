@@ -8,6 +8,7 @@ import '../../shared/models/lunora_state.dart';
 import 'cycle_calendar.dart';
 import 'cycle_stats.dart';
 import 'cycle_prediction.dart';
+import 'cycle_entry_validator.dart';
 
 class CycleScreen extends StatefulWidget {
   const CycleScreen({
@@ -41,6 +42,25 @@ class _CycleScreenState extends State<CycleScreen> {
 
   Future<void> _commit(LunoraState next) async {
     await widget.onUpdate(next);
+  }
+
+  bool _validatePeriod({
+    required String startDate,
+    String? endDate,
+    String? excludeCycleId,
+  }) {
+    final error = CycleEntryValidator.validate(
+      existing: widget.state.cycles,
+      startDate: startDate,
+      endDate: endDate,
+      today: DateTime.now(),
+      excludeCycleId: excludeCycleId,
+    );
+    if (error == null) return true;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error)),
+    );
+    return false;
   }
 
   Cycle? _cycleStartingOn(String date) {
@@ -155,6 +175,7 @@ class _CycleScreenState extends State<CycleScreen> {
   }
 
   Future<void> _markStart(String date) async {
+    if (!_validatePeriod(startDate: date)) return;
     final c = Cycle(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       startDate: date,
@@ -165,6 +186,13 @@ class _CycleScreenState extends State<CycleScreen> {
   }
 
   Future<void> _markEnd(Cycle c, String date) async {
+    if (!_validatePeriod(
+      startDate: c.startDate,
+      endDate: date,
+      excludeCycleId: c.id,
+    )) {
+      return;
+    }
     final next = widget.state.cycles
         .map((x) => x.id == c.id ? x.copyWith(endDate: date) : x)
         .toList();
@@ -212,10 +240,14 @@ class _CycleScreenState extends State<CycleScreen> {
       lastDate: today,
       helpText: 'Pick a period end date (optional)',
     );
+    if (!mounted) return;
+    final startDate = _fmt(start);
+    final endDate = end == null ? null : _fmt(end);
+    if (!_validatePeriod(startDate: startDate, endDate: endDate)) return;
     final c = Cycle(
       id: now.microsecondsSinceEpoch.toString(),
-      startDate: _fmt(start),
-      endDate: end == null ? null : _fmt(end),
+      startDate: startDate,
+      endDate: endDate,
     );
     await _commit(widget.state.copyWith(
       cycles: [...widget.state.cycles, c],
