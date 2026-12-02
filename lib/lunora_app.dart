@@ -166,14 +166,18 @@ class _LunoraAppState extends State<LunoraApp> {
                       ),
                       const SizedBox(height: 24),
                       FilledButton(
-                        onPressed: _startFreshAfterRecovery,
+                        onPressed: LunoraStore.canPreserveRecoveryCopy
+                            ? _startFreshAfterRecovery
+                            : null,
                         child: const Text('Start fresh and preserve old data'),
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'You can close Lunora and seek support before choosing this. Do not clear the app storage or uninstall the app if you want to preserve the original data.',
+                      Text(
+                        LunoraStore.canPreserveRecoveryCopy
+                            ? 'You can close Lunora and seek support before choosing this. Do not clear the app storage or uninstall the app if you want to preserve the original data.'
+                            : 'The storage container could not be opened, so starting fresh is disabled to avoid destroying recoverable files. Do not clear app storage or uninstall the app.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: 12),
                       ),
                     ],
                   ),
