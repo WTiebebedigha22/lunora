@@ -10,15 +10,22 @@ class LunoraStore {
   static String? _loadError;
 
   static bool get requiresRecovery => _loadError != null;
+  static bool get canPreserveRecoveryCopy => _box != null && _loadError != null;
   static String? get recoveryError => _loadError;
 
   static Future<void> init({String? path}) async {
-    if (path == null) {
-      await Hive.initFlutter();
-    } else {
-      Hive.init(path);
+    try {
+      if (path == null) {
+        await Hive.initFlutter();
+      } else {
+        Hive.init(path);
+      }
+      _box = await Hive.openBox(_boxName);
+    } catch (error) {
+      _box = null;
+      _loadError =
+          'Lunora could not open its local storage (${error.runtimeType}). No saved data has been intentionally cleared. Do not uninstall the app or clear its storage.';
     }
-    _box = await Hive.openBox(_boxName);
   }
 
   static LunoraState load() {
