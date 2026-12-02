@@ -1,5 +1,7 @@
 # Store listing — draft
 
+> Draft only. Confirm the final store questionnaire, age rating, screenshots, privacy disclosures, and platform requirements before submission.
+
 ## App name
 Lunora
 
@@ -7,41 +9,36 @@ Lunora
 PCOS tracking, without judgment
 
 ## Short description (80 chars, Android)
-A PCOS-first tracker for symptoms, cycles, medications. No paywall.
+A PCOS-first tracker for symptoms, cycles and personal wellness patterns.
 
 ## Full description
 
-Lunora is a wellness tracker built specifically for people living with
-PCOS — not a period tracker with extra screens.
+Lunora is a PCOS-first wellness and cycle tracker for people whose symptoms and cycles do not always follow predictable patterns.
 
 **What it does**
-- Log symptoms across hormonal, metabolic, mental, and cycle categories
-- Track medications and supplements with a simple daily check
-- Record periods as ranges, not false-precision dates
-- See your cycle length range, not a single "predicted" date
-- Export a doctor-ready PDF summary before appointments
-- Read short, clinician-sourced education cards
+- Record symptoms, mood, wellbeing and daily notes
+- Track period start and end dates and review cycle history
+- View an estimated upcoming period date window based on your logged cycle starts
+- Explore recurring symptom and mood patterns from comparable points in previous logged cycles when enough history is available
+- Keep records of medications and supplements, with optional reminders
+- Export a PDF summary of selected recorded information to review or share with a clinician
+- Read educational content in the app
 
-**What it does NOT do**
-- No ovulation prediction (PCOS makes this unreliable and misleading)
-- No "your period is late" alerts (variation is expected)
-- No weight-loss claims
-- No ads
-- No paywall. Every feature is free.
-- No account required. Data stays on your device.
+**How estimates work**
+Cycle estimates and personal pattern summaries are based on information you enter. They are informational only, can be inaccurate, and may be less useful when there is limited history or highly variable cycles.
 
-**Who it's for**
-People with a PCOS diagnosis, people exploring whether they might have
-PCOS, and anyone whose cycles don't fit the 28-day default.
+**What Lunora does NOT do**
+- It does not predict ovulation or fertile windows
+- It does not diagnose, treat, cure or prevent PCOS or any other condition
+- It does not replace professional medical advice
+- It does not make weight-loss claims
+- It does not provide a full restorable backup of your app data
 
 **Privacy**
-Lunora stores everything on your device. Nothing is uploaded. If you
-export a PDF, you choose where it goes. Uninstalling the app deletes
-everything.
+Lunora is designed for local, on-device use. No account is required, and core tracking does not rely on a cloud account or remote backend. PDF exports are generated on your device; you choose whether and where to share them. Uninstalling the app or losing access to the device may result in loss of locally stored records.
 
 **Disclaimer**
-Lunora is not a medical device and does not diagnose or treat PCOS.
-Always talk to a clinician about medical decisions.
+Lunora is a personal wellness and record-keeping tool, not a medical device. Always consult a qualified healthcare professional for medical advice, diagnosis or treatment.
 
 ## Keywords (iOS)
 PCOS, cycle tracker, period tracker, symptoms, hormones, wellness,
@@ -51,7 +48,7 @@ metabolic, medication tracker, irregular cycles
 Health & Fitness
 
 ## Age rating
-17+ (medical content)
+To be confirmed through the applicable store rating questionnaire.
 
 ## Screenshots needed
 1. Onboarding welcome screen
@@ -62,4 +59,4 @@ Health & Fitness
 6. PDF report preview
 7. Learn card detail
 
-(All screenshots must reflect real app behavior — no mockups.)
+All screenshots must reflect real app behavior. Do not use fabricated user testimonials, clinical endorsements, or mock data presented as real usage.
