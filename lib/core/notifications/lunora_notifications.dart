@@ -6,6 +6,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../features/cycle/cycle_prediction.dart';
 import '../../shared/models/lunora_state.dart';
+import 'notification_copy.dart';
 
 class LunoraNotifications {
   LunoraNotifications._();
@@ -98,8 +99,8 @@ class LunoraNotifications {
         if (scheduled.isAfter(tz.TZDateTime.now(tz.local))) {
           await _plugin.zonedSchedule(
             _periodId,
-            'A cycle heads-up',
-            'Your period may be approaching. Timing can vary; update your tracker when it starts.',
+            LunoraNotificationCopy.genericTitle,
+            LunoraNotificationCopy.genericBody,
             scheduled,
             details,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -109,11 +110,10 @@ class LunoraNotifications {
     }
 
     if (prefs.dailyLogReminder || prefs.moodCravingReminder) {
-      final body = _checkInBody(state, prefs.moodCravingReminder);
       await _plugin.zonedSchedule(
         _dailyId,
-        'A gentle check-in',
-        body,
+        LunoraNotificationCopy.genericTitle,
+        LunoraNotificationCopy.genericBody,
         _nextTime(prefs.reminderHour),
         details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -124,8 +124,8 @@ class LunoraNotifications {
     if (prefs.medicationReminder && state.meds.isNotEmpty) {
       await _plugin.zonedSchedule(
         _medicationId,
-        'Medication check-in',
-        'If you have a dose scheduled today, you can record it in Lunora.',
+        LunoraNotificationCopy.genericTitle,
+        LunoraNotificationCopy.genericBody,
         _nextTime(9),
         details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -139,26 +139,5 @@ class LunoraNotifications {
     var next = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour);
     if (!next.isAfter(now)) next = next.add(const Duration(days: 1));
     return next;
-  }
-
-  static String _checkInBody(LunoraState state, bool mentionPatterns) {
-    if (mentionPatterns) {
-      final recentLogs = state.logs.entries.toList()
-        ..sort((a, b) => b.key.compareTo(a.key));
-      final recent = recentLogs.take(7).map((entry) => entry.value);
-      final cravingLogs =
-          recent.where((log) => log.symptoms.contains('cravings')).length;
-      final difficultMoodLogs = recent
-          .where(
-              (log) => const {'low', 'anxious', 'stressed'}.contains(log.mood))
-          .length;
-      if (cravingLogs >= 2) {
-        return 'You have logged cravings more than once lately. If useful, check in with how you are feeling today.';
-      }
-      if (difficultMoodLogs >= 2) {
-        return 'You have logged a few difficult-feeling days lately. Consider a gentle check-in or reaching out to someone you trust.';
-      }
-    }
-    return 'Take a moment to log symptoms, mood or anything you want to remember.';
   }
 }
