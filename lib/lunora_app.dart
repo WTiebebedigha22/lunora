@@ -28,12 +28,14 @@ class LunoraApp extends StatefulWidget {
 
 class _LunoraAppState extends State<LunoraApp> {
   late LunoraState _state;
+  bool _storageRecoveryRequired = false;
 
   @override
   void initState() {
     super.initState();
     _state = LunoraStore.load();
-    if (_state.cycles.isEmpty) {
+    _storageRecoveryRequired = LunoraStore.requiresRecovery;
+    if (!_storageRecoveryRequired && _state.cycles.isEmpty) {
       final lastStart = DateTime.tryParse(_state.onboarding?.lastPeriod ?? '');
       final now = DateTime.now();
       if (lastStart != null &&
@@ -50,6 +52,9 @@ class _LunoraAppState extends State<LunoraApp> {
   }
 
   Future<void> _update(LunoraState next) async {
+    if (_storageRecoveryRequired) {
+      throw StateError('Saved data must be recovered before changes can be saved.');
+    }
     setState(() => _state = next);
     await LunoraStore.save(next);
     await LunoraNotifications.refresh(next);
@@ -88,8 +93,98 @@ class _LunoraAppState extends State<LunoraApp> {
     return Locale(prefs.localeCode);
   }
 
+  Future<void> _startFreshAfterRecovery() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Start with a fresh profile?'),
+        content: const Text(
+          'Lunora will preserve the unreadable saved data in a separate recovery copy before starting a new profile. The old data will not be deleted, but it may remain unreadable.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Preserve copy and continue'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await LunoraStore.startFreshPreservingRecoveryCopy();
+      if (!mounted) return;
+      setState(() {
+        _state = LunoraState.empty();
+        _storageRecoveryRequired = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not preserve recovery data: $error')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_storageRecoveryRequired) {
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Padding(
+                  padding: const EdgeInsets.all(28),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Icon(Icons.lock_clock_outlined, size: 48),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Your saved data needs attention',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Lunora could not safely read its saved data. To protect your health logs, the app has paused normal use and will not overwrite the saved information.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        LunoraStore.recoveryError ?? 'The saved data is unreadable.',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 24),
+                      FilledButton(
+                        onPressed: _startFreshAfterRecovery,
+                        child: const Text('Start fresh and preserve old data'),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'You can close Lunora and seek support before choosing this. Do not clear the app storage or uninstall the app if you want to preserve the original data.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     final prefs = _state.theme;
     final brightness = _resolveBrightness(prefs);
     final light = LunoraSchemes.byId(prefs.schemeId);
