@@ -124,14 +124,30 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           Positioned(
             left: 0,
             right: 0,
-            top: h * 0.35,
+            top: h * 0.27,
             child: Center(
-              child: Text(
-                _glyphForStep(),
-                style: TextStyle(
-                  fontSize: 64,
-                  color: LunoraTokens.purpleDeep.withValues(alpha: 0.55),
-                  height: 1,
+              child: Container(
+                width: 92,
+                height: 92,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.72),
+                  borderRadius: BorderRadius.circular(28),
+                  boxShadow: [
+                    BoxShadow(
+                      color: LunoraTokens.purpleDeep.withValues(alpha: 0.10),
+                      blurRadius: 22,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(21),
+                  child: Image.asset(
+                    'assets/icons/icon.png',
+                    fit: BoxFit.contain,
+                    semanticLabel: 'Lunora',
+                  ),
                 ),
               ),
             ),
@@ -157,27 +173,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         ],
       ),
     );
-  }
-
-  String _glyphForStep() {
-    switch (_step) {
-      case 0:
-        return '✿';
-      case 1:
-        return '❀';
-      case 2:
-        return '❁';
-      case 3:
-        return '✤';
-      case 4:
-        return '❋';
-      case 5:
-        return '☾';
-      case 6:
-        return '✧';
-      default:
-        return '✿';
-    }
   }
 
   Widget _buildFooter() {
