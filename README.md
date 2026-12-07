@@ -1,3 +1,5 @@
+[![Flutter CI](https://github.com/WTiebebedigha22/lunora/actions/workflows/flutter-ci.yml/badge.svg?branch=main)](https://github.com/WTiebebedigha22/lunora/actions/workflows/flutter-ci.yml)
+
 # Lunora
 
 > **License:** Proprietary — all rights reserved. See [LICENSE](LICENSE).
