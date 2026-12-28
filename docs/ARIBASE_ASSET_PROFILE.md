@@ -86,18 +86,28 @@ The current manifest declares Flutter localization, Hive Flutter, intl, fl_chart
 
 ### CI and test evidence status
 
-The workflow definition is verified, but a successful run has not been established by this preparation. A workflow-run lookup for the assessment-document commit returned no run. Because that commit only changes documentation, this does not establish that application CI is broken or that earlier CI runs do not exist. Obtain the latest successful application-code run and retain its run URL, logs, Flutter/Dart versions, test count, analyzer output, and APK artifact metadata.
+The current default-branch CI run was verified on 28 December 2026: [GitHub Actions run #5](https://github.com/WTiebebedigha22/lunora/actions/runs/52375678206) completed successfully. Its job completed dependency installation, localization generation, Dart analysis, the test suite, and the Android debug APK build. This is a verified CI pass for commit `72edba0c334d2cc5aaecca6c7d9d1238c476182a`; it does not establish an iOS release build or production deployment. Retain the run URL and artifact evidence with any submission.
 
 The earlier buyer brief's 11 passing tests and Android release build are historical owner-reported results. Do not present them as a current independently reproduced result.
 
 ### Facts still not established
 
-- Exact total commit count, first/last commit timestamps from a complete unfiltered history, contributor count, and branch/tag inventory. The repository's history should be preserved; the connector search did not provide a reliable complete-history export or exact counts.
+- Default-branch GitHub API audit on 28 Dec 2026 returned 21 commits, from 22 Nov 2026 13:34:48 UTC through 28 Dec 2026 20:08:14 UTC; all returned commits are attributed to the `WTiebebedigha22` account. Seven branches were visible: `main`, `ci/add-flutter-pull-request-checks`, `hardening/cycle-data-integrity`, `hardening/storage-recovery`, `privacy/neutral-notification-copy`, `sale/buyer-due-diligence-pack`, and `sale/documentation-consistency`. Six pull requests were found, all closed; no standalone GitHub issues were returned by the issue search. This is a snapshot of the default-branch history and visible repository metadata, not a claim about every remote ref or deleted branch.
 - Exact source-code line count and generated/vendor-code exclusions.
-- Current open/closed issue totals, pull-request totals, review-comment totals, and whether design discussions exist outside GitHub.
+- Review-comment totals and any design discussions outside GitHub remain unverified. Six closed pull requests are visible; no standalone issues were returned by the repository issue search.
 - Full third-party asset provenance and contributor assignment records.
 - A fresh clean build/test result from the current default branch.
 - Current store status beyond the README's statement that the prototype has not been published.
 - Any independently verified users, revenue, retention, or commercial deployment.
 
 Do not fill these fields with estimates. Export them from GitHub or the relevant owner records and attach dated evidence.
+
+
+## Verified GitHub evidence snapshot — 28 December 2026
+
+- Default branch: `main`; repository visibility: public; repository size reported by GitHub: 2,680 KB.
+- Default-branch commit page audit: 21 commits; earliest returned commit 22 Nov 2026; latest 28 Dec 2026. All returned commit author accounts are `WTiebebedigha22`.
+- Visible branches: 7 (listed above). The repository search surfaced 6 pull requests, all closed, and no standalone issues.
+- Current CI: successful run #5, commit `72edba0c334d2cc5aaecca6c7d9d1238c476182a`: https://github.com/WTiebebedigha22/lunora/actions/runs/52375678206.
+- CI steps passed: checkout, Flutter setup, dependency install, localization generation, analysis, tests, Android debug APK build.
+- This evidence demonstrates a successful CI validation path; it does not prove external users, revenue, store publication, complete rights clearance, or a production service.
