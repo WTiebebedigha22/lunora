@@ -1,6 +1,6 @@
 # Lunora Privacy Policy
 
-**Last updated: 2026-11-30**
+**Last updated: 2026-12-28**
 
 ## What Lunora is
 Lunora is a wellness tracking app for people living with PCOS. It is a
