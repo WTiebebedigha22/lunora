@@ -36,6 +36,7 @@ The repository README describes a local-first prototype. It is not documented as
 - No verified production customer count, revenue, retention, or commercial deployment evidence is currently documented.
 - The existing buyer brief records owner-reported earlier verification (11 tests passed; analyzer findings remained; Android release build and selected manual checks reported successful). These are historical owner-reported results, not a fresh CI result for this assessment. Re-run current CI and attach the current run URL before making a present-tense test claim.
 - The README documents local storage and no account/cloud sync in the current prototype. A full dependency, privacy, and platform-permission audit remains necessary.
+- Source inspection of `lib/core/storage/lunora_store.dart` confirms the Hive box is opened without an app-managed encryption cipher. The local database is not app-encrypted at rest in this version; this limitation is now disclosed in `legal/PRIVACY_POLICY.md` and tracked in `docs/PRIVACY_AUDIT.md`.
 - The README and buyer brief describe product boundaries: no diagnosis/treatment, no ovulation/fertile-window prediction, and estimates are informational only.
 
 ## Rights and provenance
