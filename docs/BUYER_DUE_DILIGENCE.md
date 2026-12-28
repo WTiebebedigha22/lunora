@@ -50,6 +50,8 @@ The owner reports the following checks on the locally built Android release APK:
 - Android release APK build succeeded; reported output size was approximately 57 MB.
 - Manual device checks passed for onboarding/launch, cycle logging and invalid-date rejection, estimate updates, symptom patterns, medication records, PDF generation/opening, and persistence after restarting the app.
 
+**Latest independently verified CI evidence (28 December 2026):** GitHub Actions run [#6](https://github.com/WTiebebedigha22/lunora/actions/runs/52376751026), commit `46918cfdb3344151916d45e86075527917625d2d`, passed dependency installation, localization generation, Dart analysis, all 11 tests, and Android debug APK build using Flutter 3.50.4 / Dart 3.14.4. This is not a signed production release build or an iOS build. The Android compiler emitted Java source/target 8 obsolescence warnings.
+
 **Still awaiting owner confirmation:** actual notification delivery and the visible lock-screen notification wording on the test device. The implementation uses generic text ("A reminder from Lunora" / "You have a reminder. Open Lunora to view it."), but delivery has not yet been confirmed by the manual test.
 
 ## Release-readiness items for buyer / release engineer
@@ -67,6 +69,8 @@ The current Android project is configured for prototype testing, not final store
 ## Privacy and data handling — current documented design
 
 The product documentation describes local Hive storage, no account requirement, no cloud backup, and user-initiated PDF sharing. The current direct dependency list does not include an analytics or crash-reporting SDK. This is a preliminary source/configuration review, not a completed third-party SDK or platform privacy audit. Buyers should independently verify the complete dependency tree and store privacy declarations.
+
+Source inspection confirms that the Hive database is opened without an app-managed encryption cipher. Local health records are therefore not app-encrypted at rest in this version. This limitation is disclosed in `legal/PRIVACY_POLICY.md`; device-level security remains important. The full dependency licence/network review and manual privacy tests are still outstanding.
 
 Uninstalling the app or losing access to the device may result in loss of local records. The PDF export is not a complete data backup.
 
