@@ -32,6 +32,8 @@ All of your entries are stored in an on-device database managed by
 Hive, a local storage library. The data lives inside the Lunora app
 folder on your device.
 
+This version does not apply app-managed encryption to the Hive database. The app relies on the security of your device and operating system to protect locally stored records. Use a device passcode, keep your operating system updated, and avoid sharing an unlocked device. Reports exported from Lunora are outside the app's control once you share or save them.
+
 Uninstalling the app deletes all of your data. There is no cloud
 backup.
 
