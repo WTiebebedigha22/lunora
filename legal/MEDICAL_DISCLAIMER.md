@@ -6,10 +6,10 @@ Lunora is a wellness tracking tool, not a medical device. It does not
 diagnose, treat, cure, or prevent polycystic ovary syndrome (PCOS) or
 any other condition.
 
-Lunora does not predict ovulation, fertile windows, or future period
-dates. The "likely window" shown on the Cycle screen is a **descriptive
-range** computed from cycles you have already logged. It is not a
-prediction.
+Lunora does not predict ovulation or fertile windows. It can show an
+informational estimate of a possible upcoming period window based on
+period starts you have already logged. This estimate is not a guarantee,
+not a fertility prediction, and not medical advice. Cycle timing can vary.
 
 Education content in Lunora is general information, not personalized
 medical advice. It was written with reference to widely available
