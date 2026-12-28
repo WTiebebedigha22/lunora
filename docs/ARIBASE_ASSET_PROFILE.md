@@ -84,9 +84,19 @@ The following repository files were fetched from the default branch for this pre
 
 The current manifest declares Flutter localization, Hive Flutter, intl, fl_chart, pdf, printing, url_launcher, flutter_local_notifications, flutter_timezone, and timezone, among other Flutter dependencies. It also declares Flutter test/lint and launcher/splash tooling. The manifest contains an archive dependency override. This is a manifest inventory only; it is not a transitive dependency, vulnerability, licence compatibility, or software bill-of-materials audit.
 
+### Asset and licensing inventory status
+
+The default-branch asset directory currently contains two bundled image files: `assets/icons/icon.png` and `assets/icons/splash_screen.png`. Their creator, source files, creation dates, and licence/assignment records have not been independently established. Treat these as **provenance pending**, not as cleared original assets, until the rights holder can document their origin.
+
+The direct Flutter dependencies declared in `pubspec.yaml` include `material_ui`, `cupertino_icons`, `hive_flutter`, `intl`, `fl_chart`, `pdf`, `printing`, `url_launcher`, `flutter_local_notifications`, `flutter_timezone`, and `timezone`, plus Flutter SDK and development tooling. `pubspec.lock` pins resolved package versions and includes an `archive` dependency override. This is an inventory, **not** a complete third-party licence compatibility review or software bill of materials. Obtain and retain licence text/notices for every direct and transitive package before making a blanket rights-clearance statement.
+
+### Android release configuration disclosure
+
+The Android application ID is currently `com.example.lunora`, and the release build type in `android/app/build.gradle.kts` currently uses the debug signing configuration. These are prototype defaults, not production release settings. A buyer/release owner must choose the final unique application ID and configure a buyer-controlled release keystore outside source control. The passing CI workflow builds a **debug APK** only.
+
 ### CI and test evidence status
 
-The current default-branch CI run was verified on 28 December 2026: [GitHub Actions run #5](https://github.com/WTiebebedigha22/lunora/actions/runs/52375678206) completed successfully. Its job completed dependency installation, localization generation, Dart analysis, the test suite, and the Android debug APK build. This is a verified CI pass for commit `72edba0c334d2cc5aaecca6c7d9d1238c476182a`; it does not establish an iOS release build or production deployment. Retain the run URL and artifact evidence with any submission.
+The latest default-branch CI run was verified on 28 December 2026: [GitHub Actions run #6](https://github.com/WTiebebedigha22/lunora/actions/runs/52376751026) completed successfully for commit `46918cfdb3344151916d45e86075527917625d2d`. The job used Flutter 3.50.4 and Dart 3.14.4; dependency installation, localization generation, analysis, all 11 tests, and the Android debug APK build passed. The log includes Java source/target 8 obsolescence warnings from Android compilation. This verifies a debug build only, not a signed production release or iOS build.
 
 The earlier buyer brief's 11 passing tests and Android release build are historical owner-reported results. Do not present them as a current independently reproduced result.
 
@@ -96,7 +106,7 @@ The earlier buyer brief's 11 passing tests and Android release build are histori
 - Exact source-code line count and generated/vendor-code exclusions.
 - Review-comment totals and any design discussions outside GitHub remain unverified. Six closed pull requests are visible; no standalone issues were returned by the repository issue search.
 - Full third-party asset provenance and contributor assignment records.
-- A fresh clean build/test result from the current default branch.
+- A signed production Android release build and iOS release build remain unverified.
 - Current store status beyond the README's statement that the prototype has not been published.
 - Any independently verified users, revenue, retention, or commercial deployment.
 
