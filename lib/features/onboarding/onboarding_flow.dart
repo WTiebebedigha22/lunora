@@ -87,19 +87,21 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(),
+            this._buildHeader(),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: _buildStep(),
+                child: this._buildStep(),
               ),
             ),
-            _buildFooter(),
+            this._buildFooter(),
           ],
         ),
       ),
     );
   }
+
+}
 
 class _WaveClipper extends CustomClipper<Path> {
   @override
