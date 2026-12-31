@@ -160,7 +160,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             // ── Doctor reports ────────────────────────
             _sectionLabel(l.doctorReportsSection),
-            this._reportsCard(l),
+            _reportsCard(l),
 
             const SizedBox(height: 28),
 
