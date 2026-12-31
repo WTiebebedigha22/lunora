@@ -59,7 +59,7 @@ class _LogList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     final entries = state.logs.entries.where((e) => !e.value.isEmpty).toList()
       ..sort((a, b) => b.key.compareTo(a.key));
