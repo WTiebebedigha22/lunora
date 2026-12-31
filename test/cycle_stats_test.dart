@@ -72,7 +72,9 @@ void main() {
       expect(result.maxLength, 19);
     });
 
-    test('builds a bounded likely window when at least two intervals exist', () {
+    test(
+      'builds a bounded likely window when at least two intervals exist',
+      () {
       final result = CycleStats.compute([
         Cycle(id: '1', startDate: '2026-01-01', endDate: '2026-01-04'),
         Cycle(id: '2', startDate: '2026-01-29', endDate: '2026-02-02'),
@@ -83,7 +85,8 @@ void main() {
       expect(window, isNotNull);
       expect(window!.start, DateTime(2026, 3, 30));
       expect(window.end, DateTime(2026, 4, 3));
-    });
+      },
+    );
 
     test('clamps likely-window variance to the supported bounds', () {
       final result = CycleStats.compute([
