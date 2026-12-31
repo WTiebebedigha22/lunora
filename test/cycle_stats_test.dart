@@ -75,16 +75,16 @@ void main() {
     test(
       'builds a bounded likely window when at least two intervals exist',
       () {
-      final result = CycleStats.compute([
+        final result = CycleStats.compute([
         Cycle(id: '1', startDate: '2026-01-01', endDate: '2026-01-04'),
         Cycle(id: '2', startDate: '2026-01-29', endDate: '2026-02-02'),
         Cycle(id: '3', startDate: '2026-03-02'),
       ]);
 
-      final window = result!.likelyWindow();
-      expect(window, isNotNull);
-      expect(window!.start, DateTime(2026, 3, 30));
-      expect(window.end, DateTime(2026, 4, 3));
+        final window = result!.likelyWindow();
+        expect(window, isNotNull);
+        expect(window!.start, DateTime(2026, 3, 30));
+        expect(window.end, DateTime(2026, 4, 3));
       },
     );
 
