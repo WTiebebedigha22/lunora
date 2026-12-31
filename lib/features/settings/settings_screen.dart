@@ -56,7 +56,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _resetOnboarding() async {
-    final l = AppLocalizations.of(context)!;
+    final l = AppLocalizations.of(context);
     final ok = await _confirmDialog(
       title: l.rerunOnboarding,
       body: l.rerunSubtitle,
@@ -72,7 +72,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await ReportGenerator.preview(
         state: widget.state,
         windowDays: _reportWindow,
-        l10n: AppLocalizations.of(context)!,
+        l10n: AppLocalizations.of(context),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -85,7 +85,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await ReportGenerator.generateAndShare(
         state: widget.state,
         windowDays: _reportWindow,
-        l10n: AppLocalizations.of(context)!,
+        l10n: AppLocalizations.of(context),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -97,7 +97,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required String body,
     required String confirmLabel,
   }) {
-    final l = AppLocalizations.of(context)!;
+    final l = AppLocalizations.of(context);
     return showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
@@ -122,7 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = AppLocalizations.of(context);
 
     return Scaffold(
       body: SafeArea(
