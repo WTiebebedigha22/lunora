@@ -11,7 +11,7 @@ class SymptomBarChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     final top = counts.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
