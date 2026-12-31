@@ -44,7 +44,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _clearAll() async {
-    final l = AppLocalizations.of(context)!;
+    final l = AppLocalizations.of(context);
     final confirmed = await _confirmDialog(
       title: l.clearAllData,
       body: l.clearAllSubtitle,
