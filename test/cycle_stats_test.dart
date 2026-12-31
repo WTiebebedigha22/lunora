@@ -4,8 +4,15 @@ import 'package:lunora/shared/models/cycle.dart';
 
 void main() {
   group('CycleStats.compute', () {
-    test('returns null when there are no cycle records', () {
-      expect(CycleStats.compute(const []), isNull);
+    test('returns an empty data stub when there are no cycle records', () {
+      final result = CycleStats.compute(const []);
+
+      expect(result, isNotNull);
+      expect(result!.averageLength, 0);
+      expect(result.completedCount, 0);
+      expect(result.lastStart, isNull);
+      expect(result.currentOngoing, isNull);
+      expect(result.likelyWindow(), isNull);
     });
 
     test('returns a data stub for one cycle without an interval', () {
