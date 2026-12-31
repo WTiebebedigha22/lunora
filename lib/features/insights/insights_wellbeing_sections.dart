@@ -386,7 +386,7 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
                 borderRadius: BorderRadius.circular(20),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(20),
-                  onTap: () => _openSource(entry),
+                  onTap: () => this._openSource(entry),
                   child: Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
