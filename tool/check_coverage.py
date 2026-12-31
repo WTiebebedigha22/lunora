@@ -10,6 +10,7 @@ THRESHOLDS = {
     "lib/features/cycle/cycle_stats.dart": 70.0,
     "lib/shared/models/cycle.dart": 90.0,
     "lib/features/cycle/cycle_entry_validator.dart": 95.0,
+    "lib/shared/models/lunora_state.dart": 80.0,
 }
 
 if not LCOV.is_file():
