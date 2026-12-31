@@ -4,13 +4,13 @@ extension _OnboardingSteps on _OnboardingFlowState {
   Widget _buildStep() {
     switch (_step) {
       case 0:
-        return _screen(
+        return this._screen(
           title: 'Welcome to Lunora',
           body: 'A PCOS-first wellness companion. Not a period tracker with '
               'extra screens.',
         );
       case 1:
-        return _screen(
+        return this._screen(
           title: 'What brings you here?',
           body: 'Pick the one that matters most right now.',
           content: Column(
@@ -18,9 +18,9 @@ extension _OnboardingSteps on _OnboardingFlowState {
               final selected = _goal == g;
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: _optionPill(
+                child: this._optionPill(
                   label: g,
-                  glyph: _glyphForGoal(g),
+                  glyph: this._glyphForGoal(g),
                   selected: selected,
                   onTap: () => setState(() => _goal = g),
                 ),
@@ -29,7 +29,7 @@ extension _OnboardingSteps on _OnboardingFlowState {
           ),
         );
       case 2:
-        return _screen(
+        return this._screen(
           title: 'When did your last period start?',
           body: 'Approximate is fine. PCOS cycles vary — that is expected '
               'here.',
@@ -77,7 +77,7 @@ extension _OnboardingSteps on _OnboardingFlowState {
           ),
         );
       case 3:
-        return _screen(
+        return this._screen(
           title: 'What do you want to track?',
           body: 'Choose what feels relevant. You can change this later.',
           content: Wrap(
@@ -85,9 +85,9 @@ extension _OnboardingSteps on _OnboardingFlowState {
             runSpacing: 10,
             children: SymptomCatalog.groups.map((g) {
               final selected = _priorities.contains(g.id);
-              return _optionPill(
+              return this._optionPill(
                 label: g.label(l10n),
-                glyph: _glyphForCategory(g.id),
+                glyph: this._glyphForCategory(g.id),
                 selected: selected,
                 onTap: () => setState(() {
                   if (selected) {
@@ -102,7 +102,7 @@ extension _OnboardingSteps on _OnboardingFlowState {
           ),
         );
       case 4:
-        return _screen(
+        return this._screen(
           title: 'A gentle heads-up',
           body: '',
           content: Column(
@@ -192,7 +192,7 @@ extension _OnboardingSteps on _OnboardingFlowState {
           ),
         );
       case 5:
-        return _screen(
+        return this._screen(
           title: 'Reminders, on your terms',
           body:
               'You can turn on period heads-ups, daily check-ins, and medication reminders in Settings whenever you’re ready.',
@@ -215,15 +215,15 @@ extension _OnboardingSteps on _OnboardingFlowState {
           ),
         );
       case 6:
-        return _screen(
+        return this._screen(
           title: 'Choose your avatar',
           body:
               'Pick a little portrait that feels like you. You can change it any time.',
-          content: _avatarPicker(),
+          content: this._avatarPicker(),
         );
       case 7:
       default:
-        return _screen(
+        return this._screen(
           title: 'Ready when you are',
           body: 'You can change everything later in Settings.',
           content: Column(
@@ -469,5 +469,4 @@ extension _OnboardingSteps on _OnboardingFlowState {
       ),
     );
   }
-}
 }
