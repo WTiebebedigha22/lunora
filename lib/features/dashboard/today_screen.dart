@@ -326,7 +326,7 @@ class TodayScreen extends StatelessWidget {
         children: [
           SizedBox.expand(
             child: CircularProgressIndicator(
-              value: hasPeriod ? (day! / 5).clamp(0.05, 1.0) : 0.12,
+              value: hasPeriod ? (day / 5).clamp(0.05, 1.0) : 0.12,
               strokeWidth: 8,
               strokeCap: StrokeCap.round,
               backgroundColor: Colors.white.withValues(alpha: .8),
