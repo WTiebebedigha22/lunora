@@ -41,6 +41,9 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      - name: Check formatting for focused test suites
+        run: dart format --output=none --set-exit-if-changed test/cycle_model_test.dart test/cycle_entry_validator_test.dart test/cycle_prediction_test.dart test/cycle_stats_test.dart
+
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
 
