@@ -42,7 +42,7 @@ jobs:
         run: flutter gen-l10n
 
       - name: Check formatting for focused test suites
-        run: dart format --output=none --set-exit-if-changed test/cycle_model_test.dart test/cycle_entry_validator_test.dart test/cycle_prediction_test.dart test/cycle_stats_test.dart test/lunora_state_test.dart
+        run: dart format --output=none --set-exit-if-changed test/cycle_model_test.dart test/cycle_entry_validator_test.dart test/cycle_prediction_test.dart test/cycle_stats_test.dart test/lunora_state_test.dart lib/features/onboarding/onboarding_flow.dart lib/features/onboarding/onboarding_chrome.dart lib/features/onboarding/onboarding_steps.dart lib/features/settings/settings_screen.dart lib/features/settings/settings_sections.dart lib/features/insights/insights_screen.dart lib/features/insights/insights_wellbeing_sections.dart lib/features/insights/insights_content_sections.dart
 
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
