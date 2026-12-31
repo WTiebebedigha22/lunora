@@ -91,7 +91,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: this._buildStep(),
+                child: _buildStep(),
               ),
             ),
             _buildFooter(),
@@ -319,7 +319,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           title: 'Choose your avatar',
           body:
               'Pick a little portrait that feels like you. You can change it any time.',
-          content: this._avatarPicker(),
+          content: _avatarPicker(),
         );
       case 7:
       default:
