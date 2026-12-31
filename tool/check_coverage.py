@@ -8,6 +8,7 @@ LCOV = Path("coverage/lcov.info")
 THRESHOLDS = {
     "lib/features/cycle/cycle_prediction.dart": 70.0,
     "lib/features/cycle/cycle_stats.dart": 70.0,
+    "lib/shared/models/cycle.dart": 90.0,
 }
 
 if not LCOV.is_file():
