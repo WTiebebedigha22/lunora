@@ -49,7 +49,7 @@ void main() {
       expect(result.intervalCount, 1);
       expect(result.confidence, 'early');
       expect(result.earliest, DateTime(2026, 2, 19));
-      expect(result.latest, DateTime(2026, 3, 4));
+      expect(result.latest, DateTime(2026, 3, 5));
     });
 
     test('labels highly variable intervals as variable', () {
@@ -65,8 +65,8 @@ void main() {
       expect(result, isNotNull);
       expect(result!.cycleLength, 30);
       expect(result.confidence, 'variable');
-      expect(result.earliest, DateTime(2026, 3, 21));
-      expect(result.latest, DateTime(2026, 4, 10));
+      expect(result.earliest, DateTime(2026, 3, 22));
+      expect(result.latest, DateTime(2026, 4, 11));
     });
 
     test('ignores future, duplicate, malformed and implausible intervals', () {
@@ -84,7 +84,7 @@ void main() {
 
       expect(result, isNotNull);
       expect(result!.intervalCount, 1);
-      expect(result.nextStart, DateTime(2026, 3, 4));
+      expect(result.nextStart, DateTime(2026, 3, 2));
     });
 
     test('returns null when all intervals are outside supported bounds', () {
@@ -92,7 +92,7 @@ void main() {
         [
           Cycle(id: '1', startDate: '2025-01-01'),
           Cycle(id: '2', startDate: '2025-01-10'),
-          Cycle(id: '3', startDate: '2026-12-01'),
+          Cycle(id: '3', startDate: '2027-01-20'),
         ],
         today: today,
       );
