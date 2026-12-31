@@ -135,20 +135,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: Theme.of(context).textTheme.headlineLarge),
             const SizedBox(height: 24),
             if (widget.state.onboarding != null) ...[
-              _avatarCard(),
+              this._avatarCard(),
               const SizedBox(height: 24),
             ],
 
             // ── Appearance ────────────────────────────
-            _sectionLabel(l.appearanceSection),
-            _themeModeCard(l),
+            this._sectionLabel(l.appearanceSection),
+            this._themeModeCard(l),
             const SizedBox(height: 10),
-            _colorSchemeCard(l),
+            this._colorSchemeCard(l),
             const SizedBox(height: 10),
-            _languageCard(l),
+            this._languageCard(l),
 
             const SizedBox(height: 28),
-            _sectionLabel('Reminders & support'),
+            this._sectionLabel('Reminders & support'),
             NotificationSettingsCard(
               preferences: widget.state.notifications,
               onChanged: (preferences) => widget.onUpdate(
@@ -159,14 +159,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 28),
 
             // ── Doctor reports ────────────────────────
-            _sectionLabel(l.doctorReportsSection),
-            _reportsCard(l),
+            this._sectionLabel(l.doctorReportsSection),
+            this._reportsCard(l),
 
             const SizedBox(height: 28),
 
             // ── Data ──────────────────────────────────
-            _sectionLabel(l.dataSection),
-            _settingsRow(
+            this._sectionLabel(l.dataSection),
+            this._settingsRow(
               title: l.loadDemoData,
               subtitle: l.loadDemoSubtitle,
               onTap: () => Navigator.of(context).push(
@@ -179,13 +179,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            _settingsRow(
+            this._settingsRow(
               title: l.rerunOnboarding,
               subtitle: l.rerunSubtitle,
               onTap: _resetOnboarding,
             ),
             const SizedBox(height: 8),
-            _settingsRow(
+            this._settingsRow(
               title: l.clearAllData,
               subtitle: l.clearAllSubtitle,
               onTap: _clearAll,
