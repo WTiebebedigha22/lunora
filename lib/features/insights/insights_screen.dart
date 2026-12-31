@@ -197,20 +197,20 @@ class _InsightsScreenState extends State<InsightsScreen> {
             const SizedBox(height: 20),
 
             if (_mode == 0 && _query.trim().isEmpty) ...[
-              this._personalPatterns(),
+              _personalPatterns(),
               const SizedBox(height: 24),
-              this._personalOutlook(),
+              _personalOutlook(),
               const SizedBox(height: 24),
-              this._gentleCareIdeas(),
+              _gentleCareIdeas(),
               const SizedBox(height: 24),
-              this._resourceSection(
+              _resourceSection(
                 'Latest articles',
                 latestArticles,
                 Icons.newspaper_outlined,
                 LunoraTokens.purple,
               ),
               const SizedBox(height: 20),
-              this._resourceSection(
+              _resourceSection(
                 'Real stories',
                 realStories,
                 Icons.favorite_border,
@@ -240,7 +240,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                   ),
                 ),
               ),
-              this._forYouCard(forYou),
+              _forYouCard(forYou),
               const SizedBox(height: 24),
             ],
 
@@ -279,7 +279,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                       children: [
                         for (var i = 0; i < items.length; i++) ...[
                           if (i > 0) const SizedBox(width: 12),
-                          this._card(items[i]),
+                          _card(items[i]),
                         ],
                       ],
                     ),
