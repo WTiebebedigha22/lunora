@@ -3,7 +3,6 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
-import '../../shared/models/cycle.dart';
 import '../../shared/models/lunora_state.dart';
 import '../../shared/models/symptom_catalog.dart';
 import '../cycle/cycle_stats.dart';
