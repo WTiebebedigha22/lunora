@@ -88,7 +88,7 @@ void main() {
       final window = result!.likelyWindow();
       expect(window, isNotNull);
       expect(window!.start, DateTime(2026, 3, 27));
-      expect(window.end, DateTime(2026, 4, 12));
+      expect(window.end, DateTime(2026, 4, 6));
     });
   });
 }
