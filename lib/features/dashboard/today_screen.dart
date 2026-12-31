@@ -6,7 +6,6 @@ import '../../core/theme/lunora_tokens.dart';
 import '../../shared/models/day_log.dart';
 import '../../shared/models/avatar_catalog.dart';
 import '../../shared/models/lunora_state.dart';
-import '../../shared/models/symptom_catalog.dart';
 import '../cycle/cycle_stats.dart';
 import '../education/education_detail.dart';
 import '../education/learn_card.dart';
@@ -318,7 +317,7 @@ class TodayScreen extends StatelessWidget {
         ? 'Period day $day'
         : stats?.lastStart == null
             ? 'Your cycle starts here'
-            : 'Cycle day ${stats!.lastStart == null ? '—' : DateTime.now().difference(stats.lastStart!).inDays + 1}';
+            : 'Cycle day ${stats.lastStart == null ? '—' : DateTime.now().difference(stats.lastStart!).inDays + 1}';
     final meter = SizedBox(
       width: 104,
       height: 104,
