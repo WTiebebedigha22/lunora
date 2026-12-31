@@ -89,11 +89,11 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
           children: [
             TextButton(
               onPressed: () =>
-                  this._openCareSource('https://www.nhs.uk/symptoms/period-pain/'),
+                  _openCareSource('https://www.nhs.uk/symptoms/period-pain/'),
               child: const Text('NHS period-pain guidance'),
             ),
             TextButton(
-              onPressed: () => this._openCareSource(
+              onPressed: () => _openCareSource(
                   'https://www.monash.edu/medicine/mchri/pcos/guideline'),
               child: const Text('PMOS care guideline'),
             ),
@@ -130,14 +130,14 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
         ),
         const SizedBox(height: 12),
         if (prediction != null)
-          this._outlookCard(
+          _outlookCard(
             icon: Icons.calendar_month_outlined,
             title: 'Next period estimate',
             body:
                 '${DateFormat('MMM d').format(prediction.earliest)}–${DateFormat('MMM d').format(prediction.latest)} · about ${prediction.cycleLength} days between starts. ${prediction.intervalCount < 2 ? 'This is an early estimate from one logged cycle.' : 'This range reflects how much your recent cycles varied.'}',
           )
         else
-          this._outlookCard(
+          _outlookCard(
             icon: Icons.calendar_month_outlined,
             title: 'Building your cycle estimate',
             body: widget.state.cycles.isEmpty
@@ -147,7 +147,7 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
         if (upcoming.isNotEmpty) ...[
           const SizedBox(height: 8),
           for (final day in upcoming)
-            this._outlookCard(
+            _outlookCard(
               icon: Icons.auto_awesome_outlined,
               title:
                   '${DateFormat('EEE, MMM d').format(day.date)} · cycle day ${day.cycleDay}',
@@ -157,7 +157,7 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
         ] else
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: this._outlookCard(
+            child: _outlookCard(
               icon: Icons.insights_outlined,
               title: 'Your next few days',
               body: widget.state.cycles.length < 3
@@ -290,25 +290,25 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
               ..sort((a, b) => b.value.compareTo(a.value)))
             .first;
     final cards = <Widget>[
-      this._patternCard(
+      _patternCard(
         icon: Icons.calendar_today_outlined,
         value: '${recent.length} day${recent.length == 1 ? '' : 's'}',
         caption: 'logged recently',
       ),
       if (topSymptom != null)
-        this._patternCard(
+        _patternCard(
           icon: Icons.spa_outlined,
           value: topSymptom.key.replaceAll('_', ' '),
           caption: 'most logged symptom',
         ),
       if (recent.any((entry) => entry.value.symptoms.isNotEmpty))
-        this._patternCard(
+        _patternCard(
           icon: Icons.monitor_heart_outlined,
           value: averageSeverity.toStringAsFixed(1),
           caption: 'average intensity · 1–5',
         ),
       if (topMood != null)
-        this._patternCard(
+        _patternCard(
           icon: Icons.mood_outlined,
           value: topMood.key,
           caption: 'most logged mood',
@@ -386,7 +386,7 @@ extension _InsightsWellbeingSections on _InsightsScreenState {
                 borderRadius: BorderRadius.circular(20),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(20),
-                  onTap: () => this._openSource(entry),
+                  onTap: () => _openSource(entry),
                   child: Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
