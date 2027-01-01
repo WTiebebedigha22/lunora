@@ -41,11 +41,26 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
-      - name: Analyze Dart code
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Check formatting for focused test suites
+        run: dart format --output=none --set-exit-if-changed test/cycle_model_test.dart test/cycle_entry_validator_test.dart test/cycle_prediction_test.dart test/cycle_stats_test.dart test/lunora_state_test.dart
 
-      - name: Run tests
-        run: flutter test --reporter expanded
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests with coverage
+        run: flutter test --coverage --reporter expanded
+
+      - name: Enforce core calculation coverage
+        run: python3 tool/check_coverage.py
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lunora-coverage-report
+          path: coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Build Android debug APK
         run: flutter build apk --debug

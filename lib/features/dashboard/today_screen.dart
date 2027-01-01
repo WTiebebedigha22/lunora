@@ -6,7 +6,6 @@ import '../../core/theme/lunora_tokens.dart';
 import '../../shared/models/day_log.dart';
 import '../../shared/models/avatar_catalog.dart';
 import '../../shared/models/lunora_state.dart';
-import '../../shared/models/symptom_catalog.dart';
 import '../cycle/cycle_stats.dart';
 import '../education/education_detail.dart';
 import '../education/learn_card.dart';
@@ -310,15 +309,15 @@ class TodayScreen extends StatelessWidget {
   }
 
   Widget _heroState(CycleStats? stats) {
-    final day = stats?.currentOngoing == null
-        ? null
-        : _dayOfCurrentCycle(stats!.currentOngoing!.startDate);
+    final ongoing = stats?.currentOngoing;
+    final day = ongoing == null ? null : _dayOfCurrentCycle(ongoing.startDate);
     final hasPeriod = day != null;
+    final lastStart = stats?.lastStart;
     final phaseLabel = hasPeriod
         ? 'Period day $day'
-        : stats?.lastStart == null
+        : lastStart == null
             ? 'Your cycle starts here'
-            : 'Cycle day ${stats!.lastStart == null ? '—' : DateTime.now().difference(stats.lastStart!).inDays + 1}';
+            : 'Cycle day ${DateTime.now().difference(lastStart).inDays + 1}';
     final meter = SizedBox(
       width: 104,
       height: 104,
@@ -327,7 +326,7 @@ class TodayScreen extends StatelessWidget {
         children: [
           SizedBox.expand(
             child: CircularProgressIndicator(
-              value: hasPeriod ? (day! / 5).clamp(0.05, 1.0) : 0.12,
+              value: hasPeriod ? (day / 5).clamp(0.05, 1.0) : 0.12,
               strokeWidth: 8,
               strokeCap: StrokeCap.round,
               backgroundColor: Colors.white.withValues(alpha: .8),

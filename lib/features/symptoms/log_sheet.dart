@@ -16,7 +16,7 @@ class LogSheet extends StatefulWidget {
 }
 
 class _LogSheetState extends State<LogSheet> {
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
+  AppLocalizations get l10n => AppLocalizations.of(context);
 
   late final Set<String> _selected;
   late int _severity;
@@ -351,60 +351,6 @@ class _LogSheetState extends State<LogSheet> {
           }).toList(),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _symptomRow({
-    required SymptomItem item,
-    required bool active,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: LunoraTokens.line, width: 1),
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              active ? Icons.circle : Icons.circle_outlined,
-              size: 14,
-              color: active ? LunoraTokens.purple : LunoraTokens.inkPale,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                item.label(l10n),
-                style: TextStyle(
-                  fontSize: 15,
-                  color: active ? LunoraTokens.ink : LunoraTokens.inkSoft,
-                  fontWeight: active ? FontWeight.w500 : FontWeight.w400,
-                ),
-              ),
-            ),
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 160),
-              width: 24,
-              height: 24,
-              decoration: BoxDecoration(
-                color: active ? LunoraTokens.purple : Colors.transparent,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: active ? LunoraTokens.purple : LunoraTokens.line,
-                  width: 1.5,
-                ),
-              ),
-              child: active
-                  ? const Icon(Icons.check, color: Colors.white, size: 14)
-                  : null,
-            ),
-          ],
-        ),
       ),
     );
   }

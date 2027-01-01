@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../content/education.dart';
-import '../../core/theme/lunora_components.dart';
 import '../../core/theme/lunora_tokens.dart';
 import '../../shared/models/lunora_state.dart';
 import 'illustration.dart';

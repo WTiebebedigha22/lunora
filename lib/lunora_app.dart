@@ -198,7 +198,7 @@ class _LunoraAppState extends State<LunoraApp> {
     LunoraTokens.apply(active, brightness);
 
     return MaterialApp(
-      onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
+      onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appTitle,
       debugShowCheckedModeBanner: false,
       theme: LunoraTheme.build(
         scheme: light,
@@ -245,7 +245,7 @@ class _HomeShellState extends State<_HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
+    final l = AppLocalizations.of(context);
 
     final pages = [
       TodayScreen(state: widget.state, onUpdate: widget.onUpdate),
