@@ -77,7 +77,7 @@ jobs:
         run: python3 tool/check_coverage.py
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lunora-ios-coverage
           path: coverage/lcov.info
@@ -95,7 +95,7 @@ jobs:
           /usr/bin/zip -qry Lunora-unsigned.ipa Payload
 
       - name: Upload unsigned IPA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lunora-ios-unsigned-ipa
           path: build/ios/ipa/Lunora-unsigned.ipa
